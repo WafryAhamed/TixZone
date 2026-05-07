@@ -1,0 +1,41 @@
+<div class="max-w-7xl mx-auto px-4 py-12 animate-fade-in">
+  <div class="flex justify-between items-center mb-10">
+    <div>
+      <h1 class="text-4xl font-display font-black mb-2 flex items-center gap-3">
+        <mat-icon class="text-primary" style="font-size:36px;width:36px;height:36px;">people</mat-icon>
+        Manage Users
+      </h1>
+      <p class="text-secondary-text font-medium">View and manage all registered users</p>
+    </div>
+  </div>
+
+  <div class="app-card overflow-hidden" *ngIf="!loading">
+    <div class="overflow-x-auto">
+      <table mat-table [dataSource]="users" class="w-full">
+        <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef class="font-black text-muted-text uppercase text-xs tracking-wider">Name</th><td mat-cell *matCellDef="let u" class="font-bold py-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">{{u.name?.charAt(0)}}</div>
+            {{u.name}}
+          </div>
+        </td></ng-container>
+        <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef class="font-black text-muted-text uppercase text-xs tracking-wider">Email</th><td mat-cell *matCellDef="let u" class="text-secondary-text">{{u.email}}</td></ng-container>
+        <ng-container matColumnDef="role"><th mat-header-cell *matHeaderCellDef class="font-black text-muted-text uppercase text-xs tracking-wider">Role</th><td mat-cell *matCellDef="let u">
+          <mat-select [value]="u.role" (selectionChange)="updateRole(u._id, $event.value)" class="bg-gray-50 px-3 py-1 rounded border border-gray-100 text-sm font-bold max-w-[120px]">
+            <mat-option value="user">User</mat-option>
+            <mat-option value="organizer">Organizer</mat-option>
+            <mat-option value="admin">Admin</mat-option>
+          </mat-select>
+        </td></ng-container>
+        <ng-container matColumnDef="created"><th mat-header-cell *matHeaderCellDef class="font-black text-muted-text uppercase text-xs tracking-wider">Joined</th><td mat-cell *matCellDef="let u" class="text-sm text-secondary-text">{{u.createdAt | date:'mediumDate'}}</td></ng-container>
+        <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef class="font-black text-muted-text uppercase text-xs tracking-wider text-right">Actions</th><td mat-cell *matCellDef="let u" class="text-right">
+          <button mat-icon-button (click)="deleteUser(u._id)" matTooltip="Delete User" class="text-red-400 hover:bg-red-50"><mat-icon>delete_outline</mat-icon></button>
+        </td></ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['name','email','role','created','actions']" class="bg-gray-50"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['name','email','role','created','actions']" class="hover:bg-primary/5 transition-colors"></tr>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="py-20 flex justify-center"><mat-spinner diameter="50"></mat-spinner></div>
+</div>

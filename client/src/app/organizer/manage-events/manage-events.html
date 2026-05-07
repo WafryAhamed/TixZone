@@ -1,0 +1,56 @@
+<div class="max-w-7xl mx-auto px-4 py-12 animate-fade-in">
+  <div class="flex justify-between items-center mb-10">
+    <div>
+      <h1 class="text-4xl font-display font-black mb-2 flex items-center gap-3">
+        <mat-icon class="text-primary" style="font-size:36px;width:36px;height:36px;">event_note</mat-icon>
+        Manage Events
+      </h1>
+      <p class="text-secondary-text font-medium">Edit, update, or remove your events</p>
+    </div>
+    <a mat-flat-button routerLink="/organizer/create-event" class="rounded-2xl px-6 font-bold" style="background-color:#FF7A45;color:#fff;">
+      <mat-icon>add</mat-icon> New Event
+    </a>
+  </div>
+
+  <!-- Events Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" *ngIf="!loading && events.length">
+    <div *ngFor="let event of events" class="app-card hover:translate-y-[-4px] transition-all duration-300 stagger-item">
+      <div class="relative h-40 overflow-hidden">
+        <img [src]="event.bannerImage || 'https://picsum.photos/seed/' + event._id + '/600/300'" class="w-full h-full object-cover" alt="">
+        <div class="absolute top-3 right-3">
+          <span [class]="getStatusColor(getStatus(event))" class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">{{getStatus(event)}}</span>
+        </div>
+      </div>
+      <div class="p-5">
+        <h3 class="text-lg font-bold mb-2 truncate">{{event.title}}</h3>
+        <div class="flex items-center gap-2 text-sm text-secondary-text mb-1">
+          <mat-icon class="text-base" style="font-size:16px;width:16px;height:16px;">calendar_today</mat-icon>
+          {{event.date | date:'mediumDate'}}
+        </div>
+        <div class="flex items-center gap-2 text-sm text-secondary-text mb-4">
+          <mat-icon class="text-base" style="font-size:16px;width:16px;height:16px;">location_on</mat-icon>
+          {{event.venue}}
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+          <div class="text-sm">
+            <span class="text-muted-text">Sold: </span>
+            <span class="font-bold text-primary">{{event.totalSold || 0}}</span>
+            <span class="text-muted-text"> / {{event.totalCapacity || 0}}</span>
+          </div>
+          <div class="flex gap-1">
+            <button mat-icon-button matTooltip="Edit" (click)="editEvent(event._id)"><mat-icon class="text-blue-500">edit</mat-icon></button>
+            <button mat-icon-button matTooltip="Delete" (click)="deleteEvent(event._id)"><mat-icon class="text-red-400">delete_outline</mat-icon></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && events.length === 0" class="text-center py-20">
+    <mat-icon class="text-muted-text opacity-20 mb-4" style="font-size:64px;width:64px;height:64px;">event_busy</mat-icon>
+    <p class="text-secondary-text font-medium mb-4">You haven't created any events yet</p>
+    <a mat-flat-button routerLink="/organizer/create-event" class="rounded-2xl px-8 font-bold" style="background-color:#FF7A45;color:#fff;">Create Your First Event</a>
+  </div>
+
+  <div *ngIf="loading" class="py-20 flex justify-center"><mat-spinner diameter="50"></mat-spinner></div>
+</div>

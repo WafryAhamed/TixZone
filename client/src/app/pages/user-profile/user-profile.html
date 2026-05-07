@@ -1,0 +1,40 @@
+<div class="max-w-3xl mx-auto px-4 py-12 animate-fade-in" *ngIf="!loading && profile">
+  <h1 class="text-4xl font-display font-black mb-8">My <span class="text-primary">Profile</span></h1>
+  <div class="app-card p-8 mb-6">
+    <div class="flex items-center gap-6 mb-8 pb-8 border-b border-gray-100">
+      <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary text-3xl font-display font-black">
+        {{profile.name?.charAt(0)?.toUpperCase()}}
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold">{{profile.name}}</h2>
+        <p class="text-secondary-text">{{profile.email}}</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-primary/10 text-primary">{{profile.role}}</span>
+      </div>
+    </div>
+    <form (ngSubmit)="saveProfile()" class="space-y-4">
+      <mat-form-field appearance="outline" class="w-full"><mat-label>Full Name</mat-label><input matInput [(ngModel)]="profile.name" name="name"></mat-form-field>
+      <mat-form-field appearance="outline" class="w-full"><mat-label>Email</mat-label><input matInput [value]="profile.email" disabled><mat-hint>Email cannot be changed</mat-hint></mat-form-field>
+      <mat-form-field appearance="outline" class="w-full"><mat-label>Phone</mat-label><input matInput [(ngModel)]="profile.phone" name="phone"></mat-form-field>
+      <mat-form-field appearance="outline" class="w-full"><mat-label>Bio</mat-label><textarea matInput [(ngModel)]="profile.bio" name="bio" rows="3"></textarea></mat-form-field>
+      <button mat-flat-button type="submit" class="rounded-2xl px-8 py-2 font-bold" style="background-color:#FF7A45;color:#fff;" [disabled]="saving">
+        <span *ngIf="!saving">Save Changes</span><mat-spinner diameter="20" *ngIf="saving"></mat-spinner>
+      </button>
+    </form>
+  </div>
+
+  <div class="app-card p-8">
+    <div class="flex justify-between items-center mb-4 cursor-pointer" (click)="showPasswordSection = !showPasswordSection">
+      <h3 class="text-lg font-bold flex items-center gap-2"><mat-icon class="text-primary">lock</mat-icon> Change Password</h3>
+      <mat-icon>{{showPasswordSection ? 'expand_less' : 'expand_more'}}</mat-icon>
+    </div>
+    <form *ngIf="showPasswordSection" (ngSubmit)="changePassword()" class="space-y-4 mt-4">
+      <mat-form-field appearance="outline" class="w-full"><mat-label>Current Password</mat-label><input matInput [(ngModel)]="passwordForm.currentPassword" name="currentPassword" type="password" required></mat-form-field>
+      <mat-form-field appearance="outline" class="w-full"><mat-label>New Password</mat-label><input matInput [(ngModel)]="passwordForm.newPassword" name="newPassword" type="password" required></mat-form-field>
+      <mat-form-field appearance="outline" class="w-full"><mat-label>Confirm New Password</mat-label><input matInput [(ngModel)]="passwordForm.confirmPassword" name="confirmPassword" type="password" required></mat-form-field>
+      <button mat-flat-button type="submit" class="rounded-2xl px-8 py-2 font-bold" style="background-color:#FF7A45;color:#fff;" [disabled]="changingPassword">
+        <span *ngIf="!changingPassword">Update Password</span><mat-spinner diameter="20" *ngIf="changingPassword"></mat-spinner>
+      </button>
+    </form>
+  </div>
+</div>
+<div class="py-40 flex justify-center" *ngIf="loading"><mat-spinner diameter="50"></mat-spinner></div>

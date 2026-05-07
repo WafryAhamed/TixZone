@@ -1,0 +1,69 @@
+<div class="max-w-4xl mx-auto px-4 py-12 text-center">
+  <div class="mb-12">
+    <div class="w-24 h-24 bg-primary/10 rounded-full flex justify-center items-center mx-auto mb-6 text-primary">
+      <mat-icon class="text-5xl h-auto w-auto">qr_code_scanner</mat-icon>
+    </div>
+    <h1 class="text-4xl font-black mb-2 tracking-tight">QR Ticket Validator</h1>
+    <p class="text-gray-500 font-medium">Scan or enter the ticket ID to verify attendee entry.</p>
+  </div>
+
+  <div class="max-w-lg mx-auto mb-12">
+    <mat-card class="rounded-3xl shadow-xl overflow-hidden p-8 border border-gray-100">
+      <!-- Simulated Scanner View -->
+      <div class="relative bg-black rounded-3xl h-64 mb-8 overflow-hidden group">
+         <div class="absolute inset-0 flex flex-col justify-center items-center text-white opacity-40 group-hover:opacity-60 transition-opacity">
+            <mat-icon class="text-6xl h-auto w-auto mb-4 scale-animation">filter_center_focus</mat-icon>
+            <p class="text-sm font-black uppercase tracking-[0.2em]">Ready to scan</p>
+         </div>
+         <!-- Scanner Line -->
+         <div class="absolute top-0 left-0 w-full h-1 bg-primary shadow-[0_0_15px_rgba(var(--primary-rgb),0.8)] scanner-line"></div>
+      </div>
+
+      <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-4">Manual Entry</p>
+      
+      <div class="flex flex-col gap-4">
+        <mat-form-field appearance="outline" class="w-full no-subscript">
+          <mat-label>Ticket ID #</mat-label>
+          <input matInput [(ngModel)]="ticketId" placeholder="Enter ticket unique ID" (keyup.enter)="validateTicket()">
+          <mat-icon matSuffix>pin</mat-icon>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" 
+                class="w-full py-8 rounded-2xl text-xl font-black shadow-lg shadow-primary/30"
+                (click)="validateTicket()" [disabled]="!ticketId || loading">
+           <span *ngIf="!loading">Validate Entry</span>
+           <mat-spinner diameter="24" *ngIf="loading" color="accent" class="mx-auto"></mat-spinner>
+        </button>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Validation Results -->
+  <div *ngIf="scanResult" class="max-w-lg mx-auto animate-bounce-in">
+    <!-- Success -->
+    <div *ngIf="scanResult.success" class="bg-green-50 border-2 border-green-200 p-8 rounded-3xl shadow-lg flex flex-col items-center">
+      <div class="w-16 h-16 bg-green-500 rounded-full flex justify-center items-center text-white mb-4 shadow-lg">
+        <mat-icon class="text-4xl h-auto w-auto">check_circle</mat-icon>
+      </div>
+      <h3 class="text-2xl font-black text-green-900 mb-1">Access Granted</h3>
+      <p class="text-green-700 font-medium opacity-80 mb-6">{{scanResult.message}}</p>
+      
+      <div class="w-full bg-white p-4 rounded-2xl text-left border border-green-100 flex items-center gap-4">
+         <mat-icon class="text-green-500">confirmation_number</mat-icon>
+         <div>
+            <p class="text-[10px] text-gray-400 font-bold uppercase mb-0">Ticket Type</p>
+            <p class="font-bold text-gray-900">{{scanResult.ticket?.ticketType}}</p>
+         </div>
+      </div>
+    </div>
+
+    <!-- Failure -->
+    <div *ngIf="!scanResult.success" class="bg-red-50 border-2 border-red-200 p-8 rounded-3xl shadow-lg flex flex-col items-center">
+      <div class="w-16 h-16 bg-red-500 rounded-full flex justify-center items-center text-white mb-4 shadow-lg">
+        <mat-icon class="text-4xl h-auto w-auto">error</mat-icon>
+      </div>
+      <h3 class="text-2xl font-black text-red-900 mb-1">Access Denied</h3>
+      <p class="text-red-700 font-medium opacity-80">{{scanResult.message}}</p>
+    </div>
+  </div>
+</div>

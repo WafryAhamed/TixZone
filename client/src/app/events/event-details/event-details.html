@@ -1,0 +1,121 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" *ngIf="!loading && event">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+    
+    <!-- Left Column: Image and Description -->
+    <div class="lg:col-span-2 space-y-8">
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl h-[400px]">
+        <img [src]="event.bannerImage || 'https://picsum.photos/seed/' + event._id + '/1200/800'" 
+             class="w-full h-full object-cover" alt="{{event.title}}">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <div class="absolute bottom-8 left-8 text-white">
+          <span class="bg-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-2 inline-block">
+            {{event.category}}
+          </span>
+          <h1 class="text-4xl md:text-5xl font-black">{{event.title}}</h1>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+        <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+          <mat-icon color="primary">description</mat-icon>
+          About this event
+        </h3>
+        <p class="text-gray-600 leading-relaxed text-lg whitespace-pre-wrap">
+          {{event.description}}
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Column: Booking Card -->
+    <div class="lg:col-span-1">
+      <div class="sticky top-24 space-y-6">
+        <mat-card class="rounded-3xl border border-gray-100 shadow-xl overflow-hidden">
+          <div class="bg-primary p-6 text-white">
+            <h3 class="text-xl font-bold mb-0">Booking Details</h3>
+            <p class="opacity-80 text-sm">Secure your spot today</p>
+          </div>
+          
+          <mat-card-content class="p-8">
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-2xl flex justify-center items-center text-primary">
+                  <mat-icon>calendar_today</mat-icon>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Date</p>
+                  <p class="text-lg font-bold text-gray-900">{{event.date | date:'fullDate'}}</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-2xl flex justify-center items-center text-primary">
+                  <mat-icon>schedule</mat-icon>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Time</p>
+                  <p class="text-lg font-bold text-gray-900">{{event.time}}</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-2xl flex justify-center items-center text-primary">
+                  <mat-icon>location_on</mat-icon>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Venue</p>
+                  <p class="text-lg font-bold text-gray-900">{{event.venue}}</p>
+                </div>
+              </div>
+
+              <mat-divider class="my-6"></mat-divider>
+
+              <h4 class="font-bold text-gray-900 mb-4">Select Tickets</h4>
+              
+              <div *ngFor="let type of event.ticketTypes" class="group border border-gray-100 rounded-2xl p-4 mb-3 hover:border-primary/30 hover:bg-primary/5 transition-all cursor-pointer">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-bold text-gray-900">{{type.type}}</span>
+                  <span class="text-xl font-black text-primary">Rs. {{type.price}}</span>
+                </div>
+                
+                <div class="mb-3">
+                  <div class="flex justify-between text-xs text-gray-500 mb-1">
+                    <span>Availability</span>
+                    <span>{{type.total - type.sold}} remaining</span>
+                  </div>
+                  <div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-primary h-full rounded-full transition-all duration-500" 
+                         [style.width.%]="getAvailabilityPercentage(type)"></div>
+                  </div>
+                </div>
+
+                <a mat-button color="primary" 
+                   [routerLink]="['/tickets/buy', event._id]" 
+                   [queryParams]="{type: type.type}"
+                   class="w-full rounded-xl py-2 font-bold group-hover:bg-primary group-hover:text-white transition-all"
+                   [disabled]="type.sold >= type.total">
+                  {{type.sold >= type.total ? 'Sold Out' : 'Select ' + type.type}}
+                </a>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="rounded-3xl p-6 bg-gray-900 text-white shadow-xl">
+           <div class="flex items-center gap-4">
+             <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-primary/50">
+               <img src="https://ui-avatars.com/api/?name={{event.organizerId.name}}&background=random" alt="Organizer">
+             </div>
+             <div>
+               <p class="text-xs opacity-60 font-bold uppercase tracking-widest">Hosted By</p>
+               <p class="text-lg font-bold">{{event.organizerId.name}}</p>
+             </div>
+           </div>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="py-40 text-center" *ngIf="loading">
+  <mat-spinner diameter="60" class="mx-auto"></mat-spinner>
+</div>

@@ -1,0 +1,61 @@
+<div class="max-w-7xl mx-auto px-4 py-12 animate-fade-in" *ngIf="!loading && stats">
+  <h1 class="text-4xl font-display font-black mb-2">Admin <span class="text-primary">Dashboard</span></h1>
+  <p class="text-secondary-text mb-10">Quick overview of the TixZone platform</p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    <div class="app-card p-6 text-center group hover:bg-primary hover:text-white transition-all duration-300">
+      <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-white/20"><mat-icon class="text-blue-500 group-hover:text-white">people</mat-icon></div>
+      <p class="text-xs font-black text-muted-text uppercase tracking-widest group-hover:text-white/70">Users</p>
+      <p class="text-4xl font-display font-black mt-1 group-hover:text-white">{{stats.activeUsers}}</p>
+    </div>
+    <div class="app-card p-6 text-center group hover:bg-primary hover:text-white transition-all duration-300">
+      <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-white/20"><mat-icon class="text-purple-500 group-hover:text-white">business_center</mat-icon></div>
+      <p class="text-xs font-black text-muted-text uppercase tracking-widest group-hover:text-white/70">Organizers</p>
+      <p class="text-4xl font-display font-black mt-1 group-hover:text-white">{{stats.activeOrganizers}}</p>
+    </div>
+    <div class="app-card p-6 text-center group hover:bg-primary hover:text-white transition-all duration-300">
+      <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-white/20"><mat-icon class="text-green-500 group-hover:text-white">event</mat-icon></div>
+      <p class="text-xs font-black text-muted-text uppercase tracking-widest group-hover:text-white/70">Events</p>
+      <p class="text-4xl font-display font-black mt-1 group-hover:text-white">{{stats.totalEvents}}</p>
+    </div>
+    <div class="app-card p-6 text-center group hover:bg-primary hover:text-white transition-all duration-300">
+      <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-white/20"><mat-icon class="text-amber-500 group-hover:text-white">local_activity</mat-icon></div>
+      <p class="text-xs font-black text-muted-text uppercase tracking-widest group-hover:text-white/70">Tickets Sold</p>
+      <p class="text-4xl font-display font-black mt-1 group-hover:text-white">{{stats.totalTicketsSold}}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <a routerLink="/admin/manage-users" class="app-card p-6 flex items-center gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+      <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary"><mat-icon>people</mat-icon></div>
+      <div><p class="font-bold">Manage Users</p><p class="text-sm text-muted-text">View, approve, remove users</p></div>
+      <mat-icon class="ml-auto text-muted-text">chevron_right</mat-icon>
+    </a>
+    <a routerLink="/admin/manage-organizers" class="app-card p-6 flex items-center gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+      <div class="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-500"><mat-icon>business_center</mat-icon></div>
+      <div><p class="font-bold">Manage Organizers</p><p class="text-sm text-muted-text">Approve organizer requests</p></div>
+      <mat-icon class="ml-auto text-muted-text">chevron_right</mat-icon>
+    </a>
+    <a routerLink="/admin/manage-events" class="app-card p-6 flex items-center gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+      <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-green-500"><mat-icon>event</mat-icon></div>
+      <div><p class="font-bold">Manage Events</p><p class="text-sm text-muted-text">View all platform events</p></div>
+      <mat-icon class="ml-auto text-muted-text">chevron_right</mat-icon>
+    </a>
+    <a routerLink="/admin/manage-tickets" class="app-card p-6 flex items-center gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+      <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-500"><mat-icon>local_activity</mat-icon></div>
+      <div><p class="font-bold">Monitor Tickets</p><p class="text-sm text-muted-text">Track ticket usage</p></div>
+      <mat-icon class="ml-auto text-muted-text">chevron_right</mat-icon>
+    </a>
+    <a routerLink="/admin/reports" class="app-card p-6 flex items-center gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+      <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-500"><mat-icon>bar_chart</mat-icon></div>
+      <div><p class="font-bold">Reports</p><p class="text-sm text-muted-text">Revenue and analytics</p></div>
+      <mat-icon class="ml-auto text-muted-text">chevron_right</mat-icon>
+    </a>
+    <a routerLink="/admin/settings" class="app-card p-6 flex items-center gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+      <div class="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center text-gray-500"><mat-icon>settings</mat-icon></div>
+      <div><p class="font-bold">Settings</p><p class="text-sm text-muted-text">Platform configuration</p></div>
+      <mat-icon class="ml-auto text-muted-text">chevron_right</mat-icon>
+    </a>
+  </div>
+</div>
+<div class="py-40 flex justify-center" *ngIf="loading"><mat-spinner diameter="50"></mat-spinner></div>

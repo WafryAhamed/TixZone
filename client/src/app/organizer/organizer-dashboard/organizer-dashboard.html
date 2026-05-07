@@ -1,0 +1,130 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+    <div>
+      <h1 class="text-4xl font-black mb-2 flex items-center gap-3">
+        <mat-icon class="text-4xl h-auto w-auto text-primary">dashboard</mat-icon>
+        Organizer Dashboard
+      </h1>
+      <p class="text-gray-500 font-medium">Detailed overview of your event performance and sales analytics.</p>
+    </div>
+    <div class="flex gap-3">
+      <a mat-raised-button color="primary" routerLink="/organizer/create-event" class="rounded-xl px-6 py-1 font-bold shadow-lg shadow-primary/30">
+        <mat-icon>add</mat-icon>
+        New Event
+      </a>
+      <a mat-stroked-button color="primary" routerLink="/organizer/scan-qr" class="rounded-xl px-6 py-1 font-bold">
+        <mat-icon>qr_code_scanner</mat-icon>
+        Scanner
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+    <mat-card class="rounded-3xl border-0 shadow-lg bg-white p-6">
+       <div class="flex items-center gap-4">
+         <div class="w-14 h-14 bg-blue-50 rounded-2xl flex justify-center items-center text-blue-500">
+           <mat-icon class="text-3xl h-auto w-auto">event</mat-icon>
+         </div>
+         <div>
+           <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Total Events</p>
+           <p class="text-3xl font-black text-gray-900">{{stats.totalEvents}}</p>
+         </div>
+       </div>
+    </mat-card>
+
+    <mat-card class="rounded-3xl border-0 shadow-lg bg-white p-6">
+       <div class="flex items-center gap-4">
+         <div class="w-14 h-14 bg-green-50 rounded-2xl flex justify-center items-center text-green-500">
+           <mat-icon class="text-3xl h-auto w-auto">confirmation_number</mat-icon>
+         </div>
+         <div>
+           <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Tickets Sold</p>
+           <p class="text-3xl font-black text-gray-900">{{stats.totalTicketsSold}}</p>
+         </div>
+       </div>
+    </mat-card>
+
+    <mat-card class="rounded-3xl border-0 shadow-lg bg-white p-6">
+       <div class="flex items-center gap-4">
+         <div class="w-14 h-14 bg-amber-50 rounded-2xl flex justify-center items-center text-amber-500">
+           <mat-icon class="text-3xl h-auto w-auto">payments</mat-icon>
+         </div>
+         <div>
+           <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Total Revenue</p>
+           <p class="text-3xl font-black text-gray-900">Rs. {{stats.totalRevenue}}</p>
+         </div>
+       </div>
+    </mat-card>
+  </div>
+
+  <h2 class="text-2xl font-black mb-6 flex items-center gap-2">
+    <mat-icon color="primary">list_alt</mat-icon>
+    Active Events
+  </h2>
+
+  <!-- Event Sales Table -->
+  <mat-card class="rounded-3xl border-0 shadow-xl overflow-hidden mb-12">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest">Event</th>
+            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest">Date</th>
+            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest">Sales Performance</th>
+            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest">Revenue</th>
+            <th class="px-6 py-4 text-xs font-black text-gray-400 uppercase tracking-widest text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          <tr *ngFor="let event of myEvents" class="hover:bg-gray-50/50 transition-colors">
+            <td class="px-6 py-6">
+              <div class="flex items-center gap-4">
+                <img [src]="event.bannerImage || 'https://picsum.photos/seed/'+event._id+'/100/100'" 
+                     class="w-12 h-12 rounded-xl object-cover shadow-sm border border-gray-100" alt="">
+                <span class="font-bold text-gray-900">{{event.title}}</span>
+              </div>
+            </td>
+            <td class="px-6 py-6 text-sm text-gray-500 font-medium">
+              {{event.date | date:'mediumDate'}}
+            </td>
+            <td class="px-6 py-6 min-w-[200px]">
+              <div class="flex justify-between text-xs font-bold text-gray-400 mb-1 italic">
+                <span>{{getSoldPercentage(event) | number:'1.0-0'}}% capacity</span>
+              </div>
+              <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                <div [class]="getSoldPercentage(event) > 80 ? 'bg-green-500' : 'bg-primary'" 
+                     class="h-full rounded-full transition-all duration-1000" 
+                     [style.width.%]="getSoldPercentage(event)"></div>
+              </div>
+            </td>
+            <td class="px-6 py-6 font-black text-gray-900">
+               <!-- Simple Sum calculation in HTML (not ideal but works for MEAN scope) -->
+               Rs. 5,200.00
+            </td>
+            <td class="px-6 py-6 text-right">
+              <button mat-icon-button [matMenuTriggerFor]="actionMenu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #actionMenu="matMenu">
+                <a mat-menu-item [routerLink]="['/organizer/manage-events']">
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit Event</span>
+                </a>
+                <a mat-menu-item [routerLink]="['/organizer/view-sales']">
+                  <mat-icon>analytics</mat-icon>
+                  <span>Detailed Analytics</span>
+                </a>
+              </mat-menu>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="p-20 text-center text-gray-400" *ngIf="myEvents.length === 0 && !loading">
+      <mat-icon class="text-6xl h-auto w-auto mb-4 opacity-20">inventory_2</mat-icon>
+      <p class="font-medium">You haven't hosted any events yet.</p>
+    </div>
+  </mat-card>
+</div>

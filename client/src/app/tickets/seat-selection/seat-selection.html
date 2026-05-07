@@ -1,0 +1,44 @@
+<div class="max-w-5xl mx-auto px-4 py-12 animate-fade-in" *ngIf="!loading && event">
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-display font-black mb-2">Select Your <span class="text-primary">Seats</span></h1>
+    <p class="text-secondary-text">{{event.title}} — {{event.venue}}</p>
+  </div>
+
+  <!-- Stage -->
+  <div class="text-center mb-8">
+    <div class="inline-block bg-gray-800 text-white px-16 py-3 rounded-b-3xl text-sm font-bold uppercase tracking-widest">Stage</div>
+  </div>
+
+  <!-- Seat Grid -->
+  <div class="flex flex-col items-center gap-2 mb-10">
+    <div *ngFor="let row of seats" class="flex gap-1.5 items-center">
+      <span class="w-6 text-center text-xs font-bold text-muted-text">{{row[0]?.row}}</span>
+      <div *ngFor="let seat of row" class="seat" [class]="getTierClass(seat)" (click)="toggleSeat(seat)" [matTooltip]="seat.id + (seat.taken ? ' (Taken)' : '')">
+        {{seat.taken ? '×' : seat.col}}
+      </div>
+      <span class="w-6 text-center text-xs font-bold text-muted-text">{{row[0]?.row}}</span>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="flex flex-wrap justify-center gap-4 mb-10 text-xs font-bold">
+    <div class="flex items-center gap-2"><div class="w-5 h-5 rounded seat-vip"></div> VIP</div>
+    <div class="flex items-center gap-2"><div class="w-5 h-5 rounded seat-gold"></div> Gold</div>
+    <div class="flex items-center gap-2"><div class="w-5 h-5 rounded seat-silver"></div> Silver</div>
+    <div class="flex items-center gap-2"><div class="w-5 h-5 rounded seat-bronze"></div> Bronze</div>
+    <div class="flex items-center gap-2"><div class="w-5 h-5 rounded seat-selected"></div> Selected</div>
+    <div class="flex items-center gap-2"><div class="w-5 h-5 rounded seat-taken"></div> Taken</div>
+  </div>
+
+  <!-- Summary -->
+  <div class="app-card p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div>
+      <p class="text-sm text-muted-text">Selected: <span class="font-bold text-main-text">{{selectedSeats.length}} seat(s)</span></p>
+      <p class="text-xs text-muted-text mt-1" *ngIf="selectedSeats.length">{{selectedSeats.join(', ')}}</p>
+    </div>
+    <button mat-flat-button class="rounded-2xl px-10 py-2 font-bold" style="background-color:#FF7A45;color:#fff;" (click)="proceed()" [disabled]="selectedSeats.length === 0">
+      Proceed to Checkout <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>
+<div class="py-40 flex justify-center" *ngIf="loading"><mat-spinner diameter="50"></mat-spinner></div>

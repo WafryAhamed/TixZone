@@ -1,0 +1,89 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <!-- Hero Section -->
+  <div class="text-center mb-12">
+    <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl md:text-6xl mb-4 tracking-tight">
+      Discover <span class="text-primary">Amazing Events</span>
+    </h1>
+    <p class="text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
+      Browse the best concerts, tech conferences, sports matches and more. Get your digital tickets instantly.
+    </p>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="bg-white p-6 rounded-2xl shadow-lg mb-10 flex flex-col md:flex-row gap-4 items-center border border-gray-100">
+    <div class="grow w-full md:w-auto">
+      <mat-form-field appearance="outline" class="w-full no-subscript">
+        <mat-icon matPrefix color="primary">search</mat-icon>
+        <mat-label>Search events...</mat-label>
+        <input matInput [(ngModel)]="searchTerm" (input)="applyFilter()" placeholder="Search by title or description">
+      </mat-form-field>
+    </div>
+    
+    <div class="w-full md:w-64">
+      <mat-form-field appearance="outline" class="w-full no-subscript">
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="selectedCategory" (selectionChange)="applyFilter()">
+          <mat-option *ngFor="let cat of categories" [value]="cat">{{cat}}</mat-option>
+        </mat-select>
+        <mat-icon matPrefix color="primary" class="mr-2">category</mat-icon>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="flex flex-col items-center justify-center py-20" *ngIf="loading">
+    <mat-spinner diameter="60"></mat-spinner>
+    <p class="mt-4 text-gray-500 font-medium animate-pulse">Finding upcoming events for you...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="text-center py-20 bg-gray-50 rounded-3xl" *ngIf="!loading && filteredEvents.length === 0">
+    <mat-icon class="text-6xl h-auto w-auto text-gray-300 mb-4">search_off</mat-icon>
+    <h3 class="text-xl font-bold text-gray-900">No events found</h3>
+    <p class="text-gray-500 mt-2">Try adjusting your filters or check back later.</p>
+    <button mat-stroked-button color="primary" class="mt-6" (click)="searchTerm=''; selectedCategory='All'; applyFilter()">
+      Clear all filters
+    </button>
+  </div>
+
+  <!-- Grid Section -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" *ngIf="!loading && filteredEvents.length > 0">
+    <mat-card *ngFor="let event of filteredEvents" class="app-card hover:translate-y-[-8px] transition-all duration-300">
+      <div class="relative h-48 overflow-hidden rounded-t-xl">
+        <img [src]="event.bannerImage || 'https://picsum.photos/seed/' + event._id + '/800/400'" 
+             class="w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-500" 
+             alt="{{event.title}}">
+        <div class="absolute top-4 right-4">
+          <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm uppercase tracking-wider">
+            {{event.category}}
+          </span>
+        </div>
+      </div>
+      
+      <mat-card-content class="p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-2 truncate">{{event.title}}</h2>
+        
+        <div class="space-y-2 mb-6 text-sm text-gray-600">
+          <div class="flex items-center gap-2">
+            <mat-icon class="text-lg h-auto w-auto opacity-70">calendar_today</mat-icon>
+            {{event.date | date:'fullDate'}}
+          </div>
+          <div class="flex items-center gap-2">
+            <mat-icon class="text-lg h-auto w-auto opacity-70">location_on</mat-icon>
+            {{event.venue}}
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+          <div class="flex flex-col">
+            <span class="text-xs text-gray-400 font-medium">Starts from</span>
+            <span class="text-2xl font-black text-gray-900">Rs. {{event.ticketTypes[0]?.price || 0}}</span>
+          </div>
+          <a mat-flat-button color="primary" [routerLink]="['/events', event._id]" class="rounded-lg px-6 font-bold">
+            Get Tickets
+          </a>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

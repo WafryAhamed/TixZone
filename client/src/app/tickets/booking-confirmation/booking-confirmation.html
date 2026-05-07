@@ -1,0 +1,50 @@
+<div class="max-w-2xl mx-auto px-4 py-16 text-center animate-fade-in" *ngIf="!loading">
+  <!-- Success Animation -->
+  <div class="animate-bounce-in mb-8">
+    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto shadow-lg">
+      <mat-icon class="text-green-500" style="font-size:56px;width:56px;height:56px;">check_circle</mat-icon>
+    </div>
+  </div>
+
+  <h1 class="text-4xl font-display font-black mb-2 text-green-700">Booking <span class="text-primary">Confirmed!</span></h1>
+  <p class="text-secondary-text text-lg mb-10">Your ticket has been booked successfully. Show your QR code at the venue for entry.</p>
+
+  <div class="app-card p-8 text-left mb-8" *ngIf="ticket">
+    <div class="flex items-center gap-2 mb-6 pb-4 border-b border-gray-100">
+      <mat-icon class="text-primary">confirmation_number</mat-icon>
+      <span class="text-xs font-black uppercase tracking-widest text-muted-text">Ticket Details</span>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div><p class="text-[10px] uppercase tracking-widest text-muted-text font-bold mb-1">Event</p><p class="font-bold">{{ticket.eventId?.title || 'Event'}}</p></div>
+      <div><p class="text-[10px] uppercase tracking-widest text-muted-text font-bold mb-1">Date</p><p class="font-bold">{{ticket.eventId?.date | date:'mediumDate'}}</p></div>
+      <div><p class="text-[10px] uppercase tracking-widest text-muted-text font-bold mb-1">Venue</p><p class="font-bold">{{ticket.eventId?.venue || 'TBA'}}</p></div>
+      <div><p class="text-[10px] uppercase tracking-widest text-muted-text font-bold mb-1">Ticket Type</p><p class="font-bold text-primary">{{ticket.ticketType}}</p></div>
+      <div><p class="text-[10px] uppercase tracking-widest text-muted-text font-bold mb-1">Quantity</p><p class="font-bold">{{ticket.quantity || 1}}</p></div>
+      <div><p class="text-[10px] uppercase tracking-widest text-muted-text font-bold mb-1">Total Paid</p><p class="font-bold text-green-600">Rs. {{ticket.totalPrice?.toFixed(2) || '0.00'}}</p></div>
+    </div>
+
+    <!-- QR Code -->
+    <div class="text-center py-6 bg-gray-50 rounded-2xl" *ngIf="ticket.qrCode">
+      <p class="text-xs font-black uppercase tracking-widest text-muted-text mb-4">Your QR Code</p>
+      <img [src]="ticket.qrCode" alt="QR Code" class="w-48 h-48 mx-auto rounded-xl shadow-md">
+    </div>
+
+    <div class="text-center mt-2">
+      <p class="text-[10px] text-muted-text">Ticket ID: {{ticket._id}}</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <button mat-flat-button class="rounded-2xl px-8 py-2 font-bold" style="background-color:#FF7A45;color:#fff;" (click)="downloadPdf()">
+      <mat-icon>download</mat-icon> Download PDF
+    </button>
+    <a mat-stroked-button routerLink="/tickets/my" class="rounded-2xl px-8 py-2 font-bold" style="color:#FF7A45;border-color:#FF7A45;">
+      <mat-icon>list</mat-icon> My Tickets
+    </a>
+    <a mat-stroked-button routerLink="/events" class="rounded-2xl px-8 py-2 font-bold">
+      Browse More Events
+    </a>
+  </div>
+</div>
+<div class="py-40 flex justify-center" *ngIf="loading"><mat-spinner diameter="50"></mat-spinner></div>

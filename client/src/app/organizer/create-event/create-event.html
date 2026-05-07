@@ -1,0 +1,144 @@
+<div class="max-w-4xl mx-auto px-4 py-12">
+  <div class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <h1 class="text-4xl font-black mb-2 flex items-center gap-3">
+        <mat-icon class="text-4xl h-auto w-auto text-primary">add_circle</mat-icon>
+        Create New Event
+      </h1>
+      <p class="text-gray-500 font-medium">Fill in the details below to launch your event on EventFlow.</p>
+    </div>
+    <button mat-stroked-button color="primary" routerLink="/organizer/dashboard" class="rounded-xl px-6 font-bold">
+      Back to Dashboard
+    </button>
+  </div>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="space-y-8">
+    <!-- Basic Info Section -->
+    <mat-card class="rounded-3xl border-0 shadow-xl overflow-hidden">
+      <div class="bg-gray-50 px-8 py-4 border-b border-gray-100">
+        <h3 class="text-lg font-bold text-gray-700 m-0">Basic Information</h3>
+      </div>
+      <mat-card-content class="p-8 space-y-6">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Event Title</mat-label>
+          <input matInput formControlName="title" placeholder="e.g. Summer Music Festival 2024">
+          <mat-icon matSuffix>title</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="5" placeholder="Tell people what your event is all about..."></textarea>
+          <mat-icon matSuffix>description</mat-icon>
+        </mat-form-field>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              <mat-option value="Music">Music</mat-option>
+              <mat-option value="Tech">Tech</mat-option>
+              <mat-option value="Sports">Sports</mat-option>
+              <mat-option value="Art">Art</mat-option>
+              <mat-option value="Food">Food</mat-option>
+              <mat-option value="Business">Business</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Venue / Location</mat-label>
+            <input matInput formControlName="venue" placeholder="e.g. Madison Square Garden">
+            <mat-icon matSuffix>place</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Date</mat-label>
+            <input matInput formControlName="date" type="date">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Time</mat-label>
+            <input matInput formControlName="time" type="time">
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Banner Upload -->
+    <mat-card class="rounded-3xl border-0 shadow-xl overflow-hidden">
+      <div class="bg-gray-50 px-8 py-4 border-b border-gray-100">
+        <h3 class="text-lg font-bold text-gray-700 m-0">Event Banner</h3>
+      </div>
+      <mat-card-content class="p-8">
+        <div class="flex flex-col items-center justify-center border-2 border-dashed border-gray-200 rounded-3xl p-10 bg-gray-50/50 hover:bg-gray-50 transition-all group relative overflow-hidden">
+          <input type="file" (change)="onFileSelected($event)" class="absolute inset-0 opacity-0 cursor-pointer z-10" accept="image/*">
+          
+          <ng-container *ngIf="!imagePreview">
+            <mat-icon class="text-6xl h-auto w-auto text-gray-300 group-hover:text-primary transition-colors">cloud_upload</mat-icon>
+            <p class="mt-4 text-gray-500 font-medium">Click or drag banner image to upload</p>
+            <p class="text-xs text-gray-400 mt-2">Recommended: 1200 x 600px (JPG, PNG)</p>
+          </ng-container>
+
+          <img *ngIf="imagePreview" [src]="imagePreview" class="max-h-[300px] w-full object-cover rounded-2xl shadow-lg">
+          <div *ngIf="imagePreview" class="mt-4 flex items-center gap-2 text-primary font-bold">
+            <mat-icon>check_circle</mat-icon>
+            <span>Image selected</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Ticket Tiers -->
+    <mat-card class="rounded-3xl border-0 shadow-xl overflow-hidden">
+      <div class="bg-gray-50 px-8 py-4 border-b border-gray-100 flex justify-between items-center">
+        <h3 class="text-lg font-bold text-gray-700 m-0">Ticket Tiers</h3>
+        <button mat-button color="primary" type="button" (click)="addTicketType()">
+          <mat-icon>add</mat-icon>
+          Add Tier
+        </button>
+      </div>
+      <mat-card-content class="p-8">
+        <div formArrayName="ticketTypes" class="space-y-4">
+          <div *ngFor="let tier of ticketTypes.controls; let i=index" [formGroupName]="i" 
+               class="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border border-gray-100 rounded-2xl bg-gray-50/30 items-center relative group">
+            
+            <mat-form-field appearance="outline" class="md:col-span-2 no-subscript">
+              <mat-label>Tier Name</mat-label>
+              <input matInput formControlName="type" placeholder="e.g. VIP Pass">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="no-subscript">
+              <mat-label>Price (Rs.)</mat-label>
+              <input matInput type="number" formControlName="price">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="no-subscript">
+              <mat-label>Total Available</mat-label>
+              <input matInput type="number" formControlName="total">
+            </mat-form-field>
+
+            <button mat-icon-button color="warn" type="button" (click)="removeTicketType(i)" 
+                    class="absolute -top-3 -right-3 bg-white shadow-md hover:bg-red-50" *ngIf="ticketTypes.length > 1">
+              <mat-icon class="text-sm">delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Submission -->
+    <div class="flex flex-col md:flex-row gap-4 items-center justify-end pt-6">
+      <button mat-button type="button" routerLink="/organizer/dashboard" class="px-8">Cancel</button>
+      <button mat-raised-button color="primary" type="submit" 
+              class="rounded-2xl px-12 py-8 text-xl font-black shadow-2xl shadow-primary/30"
+              [disabled]="eventForm.invalid || loading">
+        <span *ngIf="!loading">Launch Event</span>
+        <div class="flex items-center gap-2" *ngIf="loading">
+          <mat-spinner diameter="24" color="accent"></mat-spinner>
+          <span>Launching...</span>
+        </div>
+      </button>
+    </div>
+  </form>
+</div>

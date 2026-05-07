@@ -1,0 +1,84 @@
+<div class="max-w-7xl mx-auto px-4 py-12">
+  <div class="mb-12">
+    <h1 class="text-4xl font-black mb-2 flex items-center gap-3">
+      <mat-icon class="text-4xl h-auto w-auto text-primary">analytics</mat-icon>
+      System Statistics
+    </h1>
+    <p class="text-gray-500 font-medium">Platform-wide overview of growth and activity.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12" *ngIf="stats">
+    <mat-card class="rounded-3xl p-8 border-0 shadow-xl bg-white group hover:bg-primary transition-all duration-300">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex justify-center items-center text-blue-500 mb-4 group-hover:bg-white/20 group-hover:text-white transition-colors">
+          <mat-icon class="text-3xl h-auto w-auto">people</mat-icon>
+        </div>
+        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-white/70">Total Users</p>
+        <p class="text-4xl font-black text-gray-900 mt-1 group-hover:text-white">{{stats.activeUsers}}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="rounded-3xl p-8 border-0 shadow-xl bg-white group hover:bg-primary transition-all duration-300">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 bg-purple-50 rounded-2xl flex justify-center items-center text-purple-500 mb-4 group-hover:bg-white/20 group-hover:text-white transition-colors">
+          <mat-icon class="text-3xl h-auto w-auto">business_center</mat-icon>
+        </div>
+        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-white/70">Organizers</p>
+        <p class="text-4xl font-black text-gray-900 mt-1 group-hover:text-white">{{stats.activeOrganizers}}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="rounded-3xl p-8 border-0 shadow-xl bg-white group hover:bg-primary transition-all duration-300">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 bg-green-50 rounded-2xl flex justify-center items-center text-green-500 mb-4 group-hover:bg-white/20 group-hover:text-white transition-colors">
+          <mat-icon class="text-3xl h-auto w-auto">event_note</mat-icon>
+        </div>
+        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-white/70">Active Events</p>
+        <p class="text-4xl font-black text-gray-900 mt-1 group-hover:text-white">{{stats.totalEvents}}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="rounded-3xl p-8 border-0 shadow-xl bg-white group hover:bg-primary transition-all duration-300">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 bg-amber-50 rounded-2xl flex justify-center items-center text-amber-500 mb-4 group-hover:bg-white/20 group-hover:text-white transition-colors">
+          <mat-icon class="text-3xl h-auto w-auto">local_activity</mat-icon>
+        </div>
+        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-white/70">Tickets Sold</p>
+        <p class="text-4xl font-black text-gray-900 mt-1 group-hover:text-white">{{stats.totalTicketsSold}}</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="bg-white p-12 rounded-[32px] border border-gray-100 shadow-2xl flex flex-col md:flex-row items-center gap-10">
+    <div class="flex-1">
+      <h3 class="text-3xl font-black text-gray-900 mb-6 tracking-tight">Platform Growth</h3>
+      <p class="text-gray-500 text-lg leading-relaxed mb-8">
+        The EventFlow platform is seeing consistent growth in both organizer registrations and ticket sales. Our current focus is on expanding the "Tech" and "Music" categories.
+      </p>
+      <div class="flex gap-4">
+        <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100">
+          <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Weekly Growth</p>
+          <div class="flex items-center gap-2 text-green-500 font-bold">
+            <mat-icon>trending_up</mat-icon>
+            <span>+12.5%</span>
+          </div>
+        </div>
+        <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100">
+          <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Conversion Rate</p>
+          <div class="flex items-center gap-2 text-primary font-bold">
+            <mat-icon>bolt</mat-icon>
+            <span>68%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-full md:w-1/3 aspect-square bg-primary/5 rounded-full flex justify-center items-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 blur-2xl radial-gradient"></div>
+        <mat-icon class="text-[120px] h-auto w-auto text-primary animate-pulse">rocket_launch</mat-icon>
+    </div>
+  </div>
+</div>
+
+<div class="py-40 text-center" *ngIf="loading">
+  <mat-spinner diameter="60" class="mx-auto"></mat-spinner>
+</div>

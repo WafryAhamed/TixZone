@@ -1,0 +1,29 @@
+<div class="animate-fade-in">
+  <section class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-20 text-center">
+    <h1 class="text-5xl font-display font-black mb-4">Get in <span class="text-primary">Touch</span></h1>
+    <p class="text-gray-300 text-lg">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+  </section>
+  <section class="max-w-5xl mx-auto px-4 py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div class="app-card p-8">
+        <h2 class="text-2xl font-display font-black mb-6">Send a Message</h2>
+        <form (ngSubmit)="onSubmit()" class="space-y-4">
+          <mat-form-field appearance="outline" class="w-full"><mat-label>Your Name</mat-label><input matInput [(ngModel)]="form.name" name="name" required></mat-form-field>
+          <mat-form-field appearance="outline" class="w-full"><mat-label>Email</mat-label><input matInput [(ngModel)]="form.email" name="email" type="email" required></mat-form-field>
+          <mat-form-field appearance="outline" class="w-full"><mat-label>Subject</mat-label><input matInput [(ngModel)]="form.subject" name="subject" required></mat-form-field>
+          <mat-form-field appearance="outline" class="w-full"><mat-label>Message</mat-label><textarea matInput [(ngModel)]="form.message" name="message" rows="5" required></textarea></mat-form-field>
+          <button mat-flat-button type="submit" class="w-full py-6 rounded-2xl font-bold text-lg" style="background-color:#FF7A45;color:#fff;" [disabled]="sending">
+            <span *ngIf="!sending">Send Message</span>
+            <mat-spinner diameter="24" *ngIf="sending"></mat-spinner>
+          </button>
+        </form>
+      </div>
+      <div class="space-y-6">
+        <div class="app-card p-6 flex items-start gap-4"><div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary"><mat-icon>email</mat-icon></div><div><p class="font-bold">Email</p><p class="text-secondary-text">info&#64;tixzone.lk</p></div></div>
+        <div class="app-card p-6 flex items-start gap-4"><div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary"><mat-icon>phone</mat-icon></div><div><p class="font-bold">Phone</p><p class="text-secondary-text">+94 77 123 4567</p></div></div>
+        <div class="app-card p-6 flex items-start gap-4"><div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary"><mat-icon>location_on</mat-icon></div><div><p class="font-bold">Location</p><p class="text-secondary-text">No. 25, Galle Road, Colombo 03, Sri Lanka</p></div></div>
+        <div class="app-card p-6 flex items-start gap-4"><div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary"><mat-icon>schedule</mat-icon></div><div><p class="font-bold">Business Hours</p><p class="text-secondary-text">Mon - Fri, 9AM - 6PM IST</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
